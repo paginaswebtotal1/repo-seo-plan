@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>📚 My Education Journey · 25 Courses</title>
+    
+    <style>
+        /* Mobile First - Optimized for iPhone */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #1a2f3f, #2c3e50);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 100%;
+            background: white;
+            border-radius: 30px 30px 0 0;
+            overflow: hidden;
+            margin: 20px 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a2f3f, #2c3e50);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::after {
+            content: '🎓';
+            position: absolute;
+            right: 10px;
+            bottom: -10px;
+            font-size: 80px;
+            opacity: 0.1;
+            transform: rotate(-10deg);
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .header h1 i {
+            margin-right: 10px;
+            color: #ffd700;
+        }
+        
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .new-badge {
+            background: #ffd700;
+            color: #1a2f3f;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 8px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            padding: 20px;
+            background: #f8fafc;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 12px 5px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 1px solid #edf2f7;
+        }
+        
+        .stat-card i {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .stat-number {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1a2f3f;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.6rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        
+        .highlight-card {
+            background: linear-gradient(135deg, #fef9e7, #fff9e6);
+            border: 2px solid #ffd700;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 0 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 10px 20px rgba(255,215,0,0.2);
+        }
+        
+        .highlight-icon {
+            width: 60px;
+            height: 60px;
+            background: #ffd700;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #1a2f3f;
+        }
+        
+        .highlight-content h3 {
+            color: #1a2f3f;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .highlight-content p {
+            color: #2c3e50;
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+        
+        .timeline-nav {
+            padding: 15px;
+            background: white;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            white-space: nowrap;
+            scrollbar-width: none;
+            border-bottom: 1px solid #eef2f6;
+        }
+        
+        .timeline-nav::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .year-chip {
+            display: inline-block;
+            background: #f1f5f9;
+            padding: 10px 20px;
+            border-radius: 30px;
+            margin-right: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1e293b;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .year-chip i {
+            margin-right: 5px;
+            color: #2c3e50;
+        }
+        
+        .year-chip.active {
+            background: #2c3e50;
+            color: white;
+            border-color: #2c3e50;
+        }
+        
+        .year-chip.active i {
+            color: #ffd700;
+        }
+        
+        .year-chip.new {
+            background: #ffd700;
+            border-color: #ffd700;
+            animation: pulse 2s infinite;
+        }
+        
+        .education-sections {
+            padding: 15px;
+            background: #f8fafc;
+        }
+        
+        .year-section {
+            margin-bottom: 25px;
+        }
+        
+        .year-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1a2f3f;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .year-title i {
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+        
+        .year-title span {
+            background: #2c3e50;
+            color: white;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+        
+        .education-card {
+            background: white;
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #edf2f7;
+            border-left: 4px solid;
+            transition: transform 0.2s ease;
+            position: relative;
+        }
+        
+        .education-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        }
+        
+        .education-card.new-course {
+            background: linear-gradient(135deg, #fff, #fef9e7);
+            border: 2px solid #ffd700;
+            animation: glow 2s infinite;
+        }
+        
+        @keyframes glow {
+            0% { box-shadow: 0 0 0 0 rgba(255,215,0,0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255,215,0,0); }
+            100% { box-shadow: 0 0 0 0 rgba(255,215,0,0); }
+        }
+        
+        .new-ribbon {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ffd700;
+            color: #1a2f3f;
+            padding: 5px 15px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            border-radius: 30px;
+            transform: rotate(5deg);
+            box-shadow: 0 3px 10px rgba(255,215,0,0.3);
+        }
+        
+        .education-card.university { border-left-color: #e74c3c; }
+        .education-card.ibm { border-left-color: #0066CC; }
+        .education-card.aws { border-left-color: #FF9900; }
+        .education-card.udemy { border-left-color: #A435F0; }
+        .education-card.santander { border-left-color: #EC0000; }
+        .education-card.sena { border-left-color: #FDB913; }
+        .education-card.event { border-left-color: #2ecc71; }
+        .education-card.simplelearn { border-left-color: #FF0000; }
+        .education-card.other { border-left-color: #95a5a6; }
+        
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .institution-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .institution-badge.university { background: #fef2f2; color: #e74c3c; }
+        .institution-badge.ibm { background: #e6f0ff; color: #0066CC; }
+        .institution-badge.aws { background: #fff4e6; color: #FF9900; }
+        .institution-badge.udemy { background: #f8e6ff; color: #A435F0; }
+        .institution-badge.santander { background: #ffe6e6; color: #EC0000; }
+        .institution-badge.sena { background: #fef7e6; color: #FDB913; }
+        .institution-badge.event { background: #e6faf5; color: #2ecc71; }
+        .institution-badge.simplelearn { background: #ffe6e6; color: #FF0000; }
+        
+        .education-date {
+            font-size: 0.8rem;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .education-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 8px;
+            line-height: 1.3;
+            padding-right: 30px;
+        }
+        
+        .education-institution {
+            color: #475569;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .education-institution i {
+            color: #2c3e50;
+            font-size: 0.8rem;
+            width: 16px;
+        }
+        
+        .certificate-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f1f5f9;
+            padding: 6px 12px;
+            border-radius: 25px;
+            font-size: 0.75rem;
+            color: #1e293b;
+            text-decoration: none;
+            margin-top: 5px;
+        }
+        
+        .certificate-badge i {
+            color: #2c3e50;
+        }
+        
+        .institutions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .institution-card {
+            background: white;
+            border-radius: 16px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #edf2f7;
+            transition: transform 0.2s ease;
+        }
+        
+        .institution-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        }
+        
+        .institution-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 1.2rem;
+        }
+        
+        .institution-icon.ibm { background: #0066CC20; color: #0066CC; }
+        .institution-icon.aws { background: #FF990020; color: #FF9900; }
+        .institution-icon.udemy { background: #A435F020; color: #A435F0; }
+        .institution-icon.santander { background: #EC000020; color: #EC0000; }
+        .institution-icon.university { background: #e74c3c20; color: #e74c3c; }
+        .institution-icon.simplelearn { background: #FF000020; color: #FF0000; }
+        
+        .institution-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+        }
+        
+        .institution-count {
+            color: #64748b;
+            font-size: 0.75rem;
+        }
+        
+        .footer {
+            background: #1a2f3f;
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+            font-size: 0.85rem;
+            margin: 0 15px 20px;
+            border-radius: 20px;
+        }
+        
+        .footer a {
+            color: #ffd700;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 380px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .footer {
+                margin: 0 10px 10px;
+            }
+            
+            .education-title {
+                font-size: 1rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                <i class="fas fa-graduation-cap"></i>
+                My Education Journey
+            </h1>
+            <p><i class="fas fa-certificate" style="color: #ffd700;"></i> 25 Courses · 2012-2026</p>
+            <div class="new-badge">
+                <i class="fas fa-star"></i> NEW: Data Analytics With Python 2026
+            </div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-book-open"></i>
+                <span class="stat-number">25</span>
+                <span class="stat-label">Courses</span>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-building"></i>
+                <span class="stat-number">13</span>
+                <span class="stat-label">Institutions</span>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-award"></i>
+                <span class="stat-number">15</span>
+                <span class="stat-label">Certifications</span>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-code"></i>
+                <span class="stat-number">2026</span>
+                <span class="stat-label">Latest</span>
+            </div>
+        </div>
+        
+        <!-- Highlight for new course -->
+        <div class="highlight-card">
+            <div class="highlight-icon">
+                <i class="fab fa-python"></i>
+            </div>
+            <div class="highlight-content">
+                <h3>🎉 Just Completed! (Today, Feb 24)</h3>
+                <p>Data Analytics With Python 2026 - Simple Learn (YouTube)</p>
+            </div>
+        </div>
+        
+        <div class="timeline-nav">
+            <span class="year-chip active"><i class="fas fa-clock"></i> All</span>
+            <span class="year-chip new"><i class="fas fa-star"></i> 2026</span>
+            <span class="year-chip"><i class="fas fa-calendar"></i> 2025</span>
+            <span class="year-chip"><i class="fas fa-calendar"></i> 2024</span>
+            <span class="year-chip"><i class="fas fa-calendar"></i> 2023</span>
+            <span class="year-chip"><i class="fas fa-calendar"></i> 2022</span>
+            <span class="year-chip"><i class="fas fa-calendar"></i> 2019</span>
+            <span class="year-chip"><i class="fas fa-calendar"></i> 2018</span>
+            <span class="year-chip"><i class="fas fa-calendar"></i> 2017</span>
+            <span class="year-chip"><i class="fas fa-calendar"></i> 2016</span>
+            <span class="year-chip"><i class="fas fa-calendar"></i> 2012</span>
+        </div>
+        
+        <div class="education-sections">
+            <!-- 2026 Section (NEW) -->
+            <div class="year-section">
+                <div class="year-title">
+                    <i class="fas fa-calendar-alt"></i> 2026 <span>2 courses</span>
+                    <i class="fas fa-star" style="color: #ffd700; font-size: 1rem;"></i>
+                </div>
+                
+                <div class="education-card udemy new-course">
+                    <div class="new-ribbon">
+                        <i class="fas fa-crown"></i> NEW
+                    </div>
+                    <div class="education-header">
+                        <span class="institution-badge udemy">Udemy</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Feb 2026</span>
+                    </div>
+                    <div class="education-title">The Python Mega Course: Build 10 Real World Applications</div>
+                    <div class="education-institution">
+                        <i class="fab fa-udemy"></i> Udemy Academy
+                    </div>
+                    <div class="certificate-badge">
+                        <i class="fas fa-certificate"></i> Certificate earned yesterday
+                    </div>
+                </div>
+
+                <!-- New course: Simple Learn / YouTube with colors -->
+                <div class="education-card simplelearn new-course">
+                    <div class="new-ribbon">
+                        <i class="fas fa-crown"></i> NEW
+                    </div>
+                    <div class="education-header">
+                        <span class="institution-badge simplelearn">Simple Learn</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Feb 2026</span>
+                    </div>
+                    <div class="education-title">Data Analytics With Python 2026</div>
+                    <div class="education-institution">
+                        <i class="fab fa-youtube" style="color: #FF0000;"></i> Simple Learn (YouTube)
+                    </div>
+                    <div class="certificate-badge">
+                        <i class="fas fa-certificate"></i> Completed today, Feb 24
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 2025 Section -->
+            <div class="year-section">
+                <div class="year-title">
+                    <i class="fas fa-calendar-alt"></i> 2025 <span>9 courses</span>
+                </div>
+                
+                <div class="education-card santander">
+                    <div class="education-header">
+                        <span class="institution-badge santander">Santander Open Academy</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Apr 2025</span>
+                    </div>
+                    <div class="education-title">Introduction to Python programming</div>
+                    <div class="education-institution">
+                        <i class="fas fa-university"></i> Santander Open Academy
+                    </div>
+                </div>
+                
+                <div class="education-card ibm">
+                    <div class="education-header">
+                        <span class="institution-badge ibm">IBM</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Nov 2025</span>
+                    </div>
+                    <div class="education-title">Build Your Own Chatbot</div>
+                    <div class="education-institution">
+                        <i class="fas fa-building"></i> IBM
+                    </div>
+                </div>
+                
+                <div class="education-card ibm">
+                    <div class="education-header">
+                        <span class="institution-badge ibm">IBM</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Oct 2025</span>
+                    </div>
+                    <div class="education-title">Artificial Intelligence Fundamentals</div>
+                    <div class="education-institution">
+                        <i class="fas fa-building"></i> IBM
+                    </div>
+                </div>
+                
+                <div class="education-card">
+                    <div class="education-header">
+                        <span class="institution-badge university">IE University</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Oct 2025</span>
+                    </div>
+                    <div class="education-title">Introduction to Data Science</div>
+                    <div class="education-institution">
+                        <i class="fas fa-university"></i> IE University
+                    </div>
+                </div>
+                
+                <div class="education-card aws">
+                    <div class="education-header">
+                        <span class="institution-badge aws">AWS</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Jan 2025</span>
+                    </div>
+                    <div class="education-title">Amazon Bedrock Getting Started</div>
+                    <div class="education-institution">
+                        <i class="fas fa-cloud"></i> Amazon Web Services
+                    </div>
+                </div>
+                
+                <div class="education-card aws">
+                    <div class="education-header">
+                        <span class="institution-badge aws">AWS</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Feb 2025</span>
+                    </div>
+                    <div class="education-title">Foundations of Prompt Engineering</div>
+                    <div class="education-institution">
+                        <i class="fas fa-cloud"></i> Amazon Web Services
+                    </div>
+                </div>
+                
+                <div class="education-card aws">
+                    <div class="education-header">
+                        <span class="institution-badge aws">AWS</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Jan 2025</span>
+                    </div>
+                    <div class="education-title">Amazon Q Introduction</div>
+                    <div class="education-institution">
+                        <i class="fas fa-cloud"></i> Amazon Web Services
+                    </div>
+                </div>
+                
+                <div class="education-card aws">
+                    <div class="education-header">
+                        <span class="institution-badge aws">AWS</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Jan 2025</span>
+                    </div>
+                    <div class="education-title">Building a Generative AI-Ready Organization</div>
+                    <div class="education-institution">
+                        <i class="fas fa-cloud"></i> Amazon Web Services
+                    </div>
+                </div>
+                
+                <div class="education-card santander">
+                    <div class="education-header">
+                        <span class="institution-badge santander">Santander</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Jan 2025</span>
+                    </div>
+                    <div class="education-title">Google - Artificial Intelligence and Productivity</div>
+                    <div class="education-institution">
+                        <i class="fas fa-university"></i> Santander Open Academy
+                    </div>
+                </div>
+                
+                <div class="education-card aws">
+                    <div class="education-header">
+                        <span class="institution-badge aws">AWS</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Jan 2025</span>
+                    </div>
+                    <div class="education-title">Introduction to Generative AI - Art of the Possible</div>
+                    <div class="education-institution">
+                        <i class="fas fa-cloud"></i> Amazon Web Services
+                    </div>
+                </div>
+                
+                <div class="education-card aws">
+                    <div class="education-header">
+                        <span class="institution-badge aws">AWS</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Jan 2025</span>
+                    </div>
+                    <div class="education-title">Planning a Generative AI Project</div>
+                    <div class="education-institution">
+                        <i class="fas fa-cloud"></i> Amazon Web Services
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 2024 Section -->
+            <div class="year-section">
+                <div class="year-title">
+                    <i class="fas fa-calendar-alt"></i> 2024 <span>3 courses</span>
+                </div>
+                
+                <div class="education-card udemy">
+                    <div class="education-header">
+                        <span class="institution-badge udemy">Udemy</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Aug 2024</span>
+                    </div>
+                    <div class="education-title">The Ultimate NFT Course 2024</div>
+                    <div class="education-institution">
+                        <i class="fas fa-video"></i> Udemy Academy
+                    </div>
+                </div>
+                
+                <div class="education-card udemy">
+                    <div class="education-header">
+                        <span class="institution-badge udemy">Udemy</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Aug 2024</span>
+                    </div>
+                    <div class="education-title">Artificial Intelligence A-Z 2024: Build 7 AI + LLM & ChatGPT</div>
+                    <div class="education-institution">
+                        <i class="fas fa-video"></i> Udemy Academy
+                    </div>
+                </div>
+                
+                <div class="education-card event">
+                    <div class="education-header">
+                        <span class="institution-badge event">Event</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Oct 2024</span>
+                    </div>
+                    <div class="education-title">SEO DAY</div>
+                    <div class="education-institution">
+                        <i class="fas fa-calendar-check"></i> Event
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 2023 Section -->
+            <div class="year-section">
+                <div class="year-title">
+                    <i class="fas fa-calendar-alt"></i> 2023 <span>1 course</span>
+                </div>
+                
+                <div class="education-card udemy">
+                    <div class="education-header">
+                        <span class="institution-badge udemy">Udemy</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Jan 2023</span>
+                    </div>
+                    <div class="education-title">18 Link building strategy + Complete Backlinks SEO</div>
+                    <div class="education-institution">
+                        <i class="fas fa-video"></i> Udemy Academy
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 2022 Section -->
+            <div class="year-section">
+                <div class="year-title">
+                    <i class="fas fa-calendar-alt"></i> 2022 <span>1 course</span>
+                </div>
+                
+                <div class="education-card event">
+                    <div class="education-header">
+                        <span class="institution-badge event">Event</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Apr 2022</span>
+                    </div>
+                    <div class="education-title">SEO DAY</div>
+                    <div class="education-institution">
+                        <i class="fas fa-calendar-check"></i> Event
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 2019 Section -->
+            <div class="year-section">
+                <div class="year-title">
+                    <i class="fas fa-calendar-alt"></i> 2019 <span>4 courses</span>
+                </div>
+                
+                <div class="education-card udemy">
+                    <div class="education-header">
+                        <span class="institution-badge udemy">Udemy</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Sep 2019</span>
+                    </div>
+                    <div class="education-title">Digital Marketing Associate</div>
+                    <div class="education-institution">
+                        <i class="fas fa-video"></i> Udemy Academy
+                    </div>
+                </div>
+                
+                <div class="education-card university">
+                    <div class="education-header">
+                        <span class="institution-badge university">Sergio Arboleda</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Dec 2019</span>
+                    </div>
+                    <div class="education-title">Data Analytics and Big Data</div>
+                    <div class="education-institution">
+                        <i class="fas fa-university"></i> Sergio Arboleda Colombia
+                    </div>
+                </div>
+                
+                <div class="education-card">
+                    <div class="education-header">
+                        <span class="institution-badge">SMstudy</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Sep 2019</span>
+                    </div>
+                    <div class="education-title">Digital Marketing Fundamentals</div>
+                    <div class="education-institution">
+                        <i class="fas fa-globe"></i> SMstudy - Global Accreditation
+                    </div>
+                </div>
+                
+                <div class="education-card">
+                    <div class="education-header">
+                        <span class="institution-badge">SMstudy</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Sep 2019</span>
+                    </div>
+                    <div class="education-title">Marketing Strategy Fundamentals</div>
+                    <div class="education-institution">
+                        <i class="fas fa-globe"></i> SMstudy - Global Accreditation
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 2018 Section -->
+            <div class="year-section">
+                <div class="year-title">
+                    <i class="fas fa-calendar-alt"></i> 2018 <span>1 course</span>
+                </div>
+                
+                <div class="education-card udemy">
+                    <div class="education-header">
+                        <span class="institution-badge udemy">Udemy</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Nov 2018</span>
+                    </div>
+                    <div class="education-title">Desarrollo web HTML5 - CSS3 - JS</div>
+                    <div class="education-institution">
+                        <i class="fas fa-video"></i> Udemy Academy
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 2017 Section -->
+            <div class="year-section">
+                <div class="year-title">
+                    <i class="fas fa-calendar-alt"></i> 2017 <span>2 courses</span>
+                </div>
+                
+                <div class="education-card sena">
+                    <div class="education-header">
+                        <span class="institution-badge sena">SENA</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Nov 2017</span>
+                    </div>
+                    <div class="education-title">ADOBE DREAMWEAVER</div>
+                    <div class="education-institution">
+                        <i class="fas fa-certificate"></i> Servicio Nacional de Aprendizaje - SENA
+                    </div>
+                </div>
+                
+                <div class="education-card">
+                    <div class="education-header">
+                        <span class="institution-badge">Partners Academy</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Nov 2017</span>
+                    </div>
+                    <div class="education-title">Certificate Marketing digital 360</div>
+                    <div class="education-institution">
+                        <i class="fas fa-building"></i> Partners Academy - CO
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 2016 Section -->
+            <div class="year-section">
+                <div class="year-title">
+                    <i class="fas fa-calendar-alt"></i> 2016 <span>1 course</span>
+                </div>
+                
+                <div class="education-card university">
+                    <div class="education-header">
+                        <span class="institution-badge university">La Salle</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Jul 2016</span>
+                    </div>
+                    <div class="education-title">Bachelor's degree in business administration</div>
+                    <div class="education-institution">
+                        <i class="fas fa-university"></i> La Salle, CO
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 2012 Section -->
+            <div class="year-section">
+                <div class="year-title">
+                    <i class="fas fa-calendar-alt"></i> 2012 <span>1 course</span>
+                </div>
+                
+                <div class="education-card">
+                    <div class="education-header">
+                        <span class="institution-badge">MINTIC</span>
+                        <span class="education-date"><i class="far fa-calendar-alt"></i> Nov 2012</span>
+                    </div>
+                    <div class="education-title">Ciudadano Digital</div>
+                    <div class="education-institution">
+                        <i class="fas fa-government"></i> MINTIC - Colombia
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Institutions Summary -->
+            <div class="year-section">
+                <div class="year-title">
+                    <i class="fas fa-building"></i> Institutions
+                </div>
+                
+                <div class="institutions-grid">
+                    <div class="institution-card">
+                        <div class="institution-icon aws"><i class="fab fa-aws"></i></div>
+                        <div class="institution-name">Amazon Web Services</div>
+                        <div class="institution-count">6 courses</div>
+                    </div>
+                    
+                    <div class="institution-card">
+                        <div class="institution-icon udemy"><i class="fas fa-video"></i></div>
+                        <div class="institution-name">Udemy</div>
+                        <div class="institution-count">5 courses</div>
+                    </div>
+                    
+                    <div class="institution-card">
+                        <div class="institution-icon ibm"><i class="fab fa-ibm"></i></div>
+                        <div class="institution-name">IBM</div>
+                        <div class="institution-count">3 courses</div>
+                    </div>
+                    
+                    <div class="institution-card">
+                        <div class="institution-icon santander"><i class="fas fa-university"></i></div>
+                        <div class="institution-name">Santander</div>
+                        <div class="institution-count">2 courses</div>
+                    </div>
+                    
+                    <div class="institution-card">
+                        <div class="institution-icon university"><i class="fas fa-university"></i></div>
+                        <div class="institution-name">Universities</div>
+                        <div class="institution-count">3 courses</div>
+                    </div>
+                    
+                    <div class="institution-card">
+                        <div class="institution-icon"><i class="fas fa-calendar-check"></i></div>
+                        <div class="institution-name">Events</div>
+                        <div class="institution-count">2 courses</div>
+                    </div>
+                    
+                    <div class="institution-card">
+                        <div class="institution-icon simplelearn"><i class="fab fa-youtube"></i></div>
+                        <div class="institution-name">Simple Learn</div>
+                        <div class="institution-count">1 course</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>📚 25 courses · 2012-2026 · Continuous Learning</p>
+            <p style="margin-top: 8px; font-size: 0.8rem;">
+                <i class="fab fa-python" style="color: #ffd700;"></i> Latest: Data Analytics With Python 2026 |
+                <a href="#"><i class="fas fa-download"></i> Download CV</a>
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        // Simple filter functionality
+        document.querySelectorAll('.year-chip').forEach(chip => {
+            chip.addEventListener('click', function() {
+                // Remove active class from all chips
+                document.querySelectorAll('.year-chip').forEach(c => c.classList.remove('active'));
+                // Add active class to clicked chip
+                this.classList.add('active');
+                
+                const selectedYear = this.textContent.trim().replace('NEW ', '');
+                
+                if (selectedYear === 'All') {
+                    document.querySelectorAll('.year-section').forEach(section => {
+                        section.style.display = 'block';
+                    });
+                } else {
+                    document.querySelectorAll('.year-section').forEach(section => {
+                        const yearTitle = section.querySelector('.year-title').textContent;
+                        if (yearTitle.includes(selectedYear)) {
+                            section.style.display = 'block';
+                        } else {
+                            section.style.display = 'none';
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
